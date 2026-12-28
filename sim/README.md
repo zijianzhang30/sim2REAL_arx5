@@ -8,6 +8,7 @@
 | `python -m sim.pyrualean.run_pyrualean_r5` | [API v0](pyrualean/run_pyrualean_r5.py) | 后续仿真接口。支持 `move_to(xyz, arm, quat_wxyz)`、[几何反投影](pyrualean/r5_geometry.py)、[实测到位反馈](pyrualean/r5_motion_result.py)和可选 [SAM3](pyrualean/r5_sam3.py)。 |
 | `python -m sim.hexashell` | [入口](hexashell/__main__.py) · [R5Session](hexashell/r5_binding.py) · [Robot](hexashell/r5_proxy.py) · [提示](hexashell/01_api.md) | 复用 API v0 的仿真后端，策略、对话、Cell 执行和记录由 HexaShell Episode 管理。 |
 | `python -m sim.summarize` | [原生结果汇总](summarize.py) | 只读统计一个批次。仅需 Python 标准库。 |
+| `python -m token_usage` | [Token 用量统计](../token_usage/README.md) | 分别统计 PyRUA-Lean 和 HexaShell 的单回合或整批用量。 |
 
 ## 依赖和离线测试
 
@@ -26,7 +27,7 @@ export PYTHONPATH="$BENCH/src:$HEXA${PYTHONPATH:+:$PYTHONPATH}"
 python -m pytest -q sim/tests
 ```
 
-保留完整的 Bench 源码和资源目录。仿真依赖该提交的 [R5Host](https://github.com/LLM4Robot/LLM4Robot-Bench/blob/be281d2487da98ab87f81478a5e59623b8bf8e30/src/harness_v1/aspire/r5_host.py)、[回合计时及模型用量](https://github.com/LLM4Robot/LLM4Robot-Bench/tree/be281d2487da98ab87f81478a5e59623b8bf8e30/src/harness_v1/pyrua_lean)和 `robot_tasks`。只安装 Bench 的 Python 包会缺少 `harness_v1`。PyRUA-Lean 源码版本见 [requirements.txt](requirements.txt)。HexaShell 测试需能导入上游包。
+保留完整的 Bench 源码和资源目录。仿真依赖该提交的 [R5Host](https://github.com/LLM4Robot/LLM4Robot-Bench/blob/be281d2487da98ab87f81478a5e59623b8bf8e30/src/harness_v1/aspire/r5_host.py) 和 `robot_tasks`。只安装 Bench 的 Python 包会缺少 `harness_v1`。回合计时和模型用量模块在仓库根目录的 [token_usage/](../token_usage/)。PyRUA-Lean 源码版本见 [requirements.txt](requirements.txt)。HexaShell 测试需能导入上游包。
 
 CPU 测试使用合成 RGB-D、模拟动作回执和测试用 Cell 执行器，覆盖成功及错误分支。它们不启动物理仿真或模型。
 
@@ -72,4 +73,4 @@ python -m sim.summarize runs/hexa
 
 - `metrics.json` 保存动作、拒绝、时间和可获取的用量，`generation.json` 保存模型与终止信息。HexaShell 的 `hexashell/<episode>/` 保存对话、Cell 和图片，内部结果不重复计入原生评分。
 - 早期八题为 L1-03、L2-01、L2-02、L2-06、L3-01、L3-02、L3-03、L3-04。历史 PyRUA-Lean 复测固定 seed 0，每题三次。L2-01 使用过特定笔帽配置，L3-03 和 L3-04 的动作上限有差异。复核时按原回合配置选择 `--config`、`--max-decisions` 和 `--native-wall-s`。
-- 这里保留两版项目接口和 HexaShell 的 R5 调用约定。为便于独立部署，共用宿主和指标模块从固定的 Bench 提交导入，HexaShell 使用上游模型网关。历史 Codex 转发、私有登录、预登记布局、技能学习调度及历史回执均未打包。示例使用当前指定的布局和模型，不能直接视为历史数字的复现。
+- 这里保留两版项目接口和 HexaShell 的 R5 调用约定。共用宿主从固定的 Bench 提交导入，HexaShell 使用上游模型网关。历史 Codex 转发、私有登录、预登记布局、技能学习调度及历史回执均未打包。示例使用当前指定的布局和模型，不能直接视为历史数字的复现。

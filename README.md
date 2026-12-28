@@ -1,5 +1,7 @@
 # sim2REAL_arx5
 
+**[Token 用量统计（PyRUA-Lean / HexaShell）](token_usage/README.md)** · [R5 仿真测评](sim/README.md)
+
 用同一套 ARX5 工作站比较不同的机器人操作方法。每次由一种方法接管一个回合。实验员在工作站核对物理臂、画面、保持状态和任务初态，回合结束后从三路录像和现场结果独立判分。
 
 ## 现在能用到哪一步

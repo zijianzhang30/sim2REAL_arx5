@@ -23,7 +23,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-from harness_v1.pyrua_lean.episode_metrics import EpisodeMetrics, summarize_codex
+from token_usage.episode_metrics import EpisodeMetrics, summarize_codex
 from pyrualean import __file__ as upstream_module_file
 from pyrualean._backend import EpisodeFinished, Ledger, ToolError
 from pyrualean._robot import RobotBase
@@ -760,7 +760,7 @@ def make_prompt(args, config, backend):
 
 
 def run_codex(args, toolkit, backend, workspace, prompt, images, deadline):
-    from harness_v1.pyrua_lean.codex_telemetry import collect, summarize
+    from token_usage.codex_telemetry import collect, summarize
     from pyrualean.mcp_server import ArmMcpServer
     from pyrualean.play import _agent_environment, _audit_events, _codex_argv, _usage_from_rollouts
 

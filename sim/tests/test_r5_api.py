@@ -13,7 +13,7 @@ import unittest
 import numpy as np
 from PIL import Image
 
-from harness_v1.pyrua_lean.episode_metrics import EpisodeMetrics
+from token_usage.episode_metrics import EpisodeMetrics
 from pyrualean._backend import ToolError
 from pyrualean.arms import ArmToolkit
 from robot_tasks.types import ArmState, DepthFrame, Feedback, Observation, RGBFrame
