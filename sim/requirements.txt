@@ -1,0 +1,10 @@
+# Use a dedicated simulator environment. Isaac Sim, cuRobo and the assets are external.
+pyrualean @ git+https://github.com/DAGroup-PKU/PyRUA-Lean.git@20dbb21e823030077ff4ddd4463cb91e36277515
+numpy>=1.26,<3
+Pillow>=10,<12
+scipy>=1.11,<2
+opencv-python-headless
+httpx
+mcp>=1.8,<2
+uvicorn
+pytest>=8
