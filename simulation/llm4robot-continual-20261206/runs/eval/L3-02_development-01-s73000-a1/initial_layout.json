@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "continual_l3_02_73000",
+  "task_id": "L3-02",
+  "base_runtime_sha256": "1599ce0302949b2e55cd193142b144b3302531ad91dd6fbeecc3427f539cda87",
+  "operations": [
+    {
+      "roots": [
+        "/World/L2/anchor_assembly"
+      ],
+      "yaw_deg": 0.0,
+      "pivot_world_m": [
+        0.11898499771208082,
+        1.1314292028284512,
+        0.8799999999999998
+      ],
+      "translation_world_m": [
+        0.0100494,
+        0.0071388,
+        0.0
+      ]
+    }
+  ],
+  "sha256": "741bf428a6b0a368f73d9a335558a7de02f2134096443ecbb07f68fffcfd14d0"
+}

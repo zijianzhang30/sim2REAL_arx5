@@ -1,0 +1,349 @@
+{
+  "task": "L3-01",
+  "instruction": "The bottle body is fixed to the table. Unscrew the cap with the right arm, then lift the cap 3–5 cm away from the bottle opening.\n",
+  "native_registry_id": "L3-01",
+  "development": [
+    {
+      "seed": 73000,
+      "layout": "continual_l3_01_73000",
+      "definition": {
+        "variant": 73000,
+        "translation": [
+          -0.0082653,
+          0.007406,
+          0.0
+        ],
+        "offset_x": 0.020428,
+        "yaw": 0.0
+      },
+      "pose_sha256": "a3e0cd3688145493ea9a7460e175b4afd4ae3e13b712a939ac8da54bb06c1673",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73001,
+      "layout": "continual_l3_01_73001",
+      "definition": {
+        "variant": 73001,
+        "translation": [
+          0.0036582,
+          -0.0035989,
+          0.0
+        ],
+        "offset_x": 0.0109034,
+        "yaw": 0.0
+      },
+      "pose_sha256": "324517f3cb7eb215b873a5a83b24bfc95c360f993be5e2187fe761839d5fd701",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73002,
+      "layout": "continual_l3_01_73002",
+      "definition": {
+        "variant": 73002,
+        "translation": [
+          -0.0003574,
+          0.0070577,
+          0.0
+        ],
+        "offset_x": 0.0208971,
+        "yaw": 0.0
+      },
+      "pose_sha256": "b176791148e95799903d81ef24622fca2434ddb0c7949d0e5d83a1b1ff508f69",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73003,
+      "layout": "continual_l3_01_73003",
+      "definition": {
+        "variant": 73003,
+        "translation": [
+          -0.0032405,
+          -0.0118942,
+          0.0
+        ],
+        "offset_x": 0.0278831,
+        "yaw": 0.0
+      },
+      "pose_sha256": "2d9e3aa881c8ba0ea5d7c1e566d56f8495bb26bb500ca58d02b3ee432c51a00f",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73004,
+      "layout": "continual_l3_01_73004",
+      "definition": {
+        "variant": 73004,
+        "translation": [
+          -0.0026445,
+          -0.0089401,
+          0.0
+        ],
+        "offset_x": 0.0062034,
+        "yaw": 0.0
+      },
+      "pose_sha256": "f7ab20e98da0c0a3b9fafa05aca7598b4351d56ddb7ed75dcf23e15893f0b0dd",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73005,
+      "layout": "continual_l3_01_73005",
+      "definition": {
+        "variant": 73005,
+        "translation": [
+          0.0073254,
+          -0.009443,
+          0.0
+        ],
+        "offset_x": 0.0198504,
+        "yaw": 0.0
+      },
+      "pose_sha256": "a96f419635a98d7cefe78cada8cbcda7e47d48f46ca345b04fbcfbe1a4ab612e",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73006,
+      "layout": "continual_l3_01_73006",
+      "definition": {
+        "variant": 73006,
+        "translation": [
+          0.0099838,
+          0.0098208,
+          0.0
+        ],
+        "offset_x": 0.0062214,
+        "yaw": 0.0
+      },
+      "pose_sha256": "d58e73efcebb6bcc67630b0e8eb2f00cb21d0acadbe6029750ddcfa85121d408",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73007,
+      "layout": "continual_l3_01_73007",
+      "definition": {
+        "variant": 73007,
+        "translation": [
+          -0.0067768,
+          -0.0104171,
+          0.0
+        ],
+        "offset_x": 0.0254713,
+        "yaw": 0.0
+      },
+      "pose_sha256": "a82aa2f1e17f053fe5c2aafa0fe14e3d622af27400bd5f180e8a1d671f9fe411",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73008,
+      "layout": "continual_l3_01_73008",
+      "definition": {
+        "variant": 73008,
+        "translation": [
+          -0.0018458,
+          -0.0117269,
+          0.0
+        ],
+        "offset_x": 0.0329575,
+        "yaw": 0.0
+      },
+      "pose_sha256": "9353d7f27aa029a7e3f460e0f2e1b60ed5122faf0590f123324725a3a15f83c7",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73009,
+      "layout": "continual_l3_01_73009",
+      "definition": {
+        "variant": 73009,
+        "translation": [
+          -0.0114855,
+          0.0086812,
+          0.0
+        ],
+        "offset_x": 0.0333606,
+        "yaw": 0.0
+      },
+      "pose_sha256": "91e3e98e0c844eb5158baff1b7f2f709fc5a49cc8d475e815afa88f2e387e991",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    }
+  ],
+  "heldout": [
+    {
+      "seed": 73100,
+      "layout": "continual_l3_01_73100",
+      "definition": {
+        "variant": 73100,
+        "translation": [
+          0.0035775,
+          0.0065106,
+          0.0
+        ],
+        "offset_x": 0.0109057,
+        "yaw": 0.0
+      },
+      "pose_sha256": "9e46b306fef97d3f9bafadee79c2bd157b0dbbd88399a1290185c02d164c7e30",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73101,
+      "layout": "continual_l3_01_73101",
+      "definition": {
+        "variant": 73101,
+        "translation": [
+          -0.0037844,
+          -0.0067605,
+          0.0
+        ],
+        "offset_x": 0.0110035,
+        "yaw": 0.0
+      },
+      "pose_sha256": "3eb37e83623b74e7e9723eb8e145ca99eb82ffe8472b3847db58b20123136a99",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73102,
+      "layout": "continual_l3_01_73102",
+      "definition": {
+        "variant": 73102,
+        "translation": [
+          -0.0037842,
+          3.41e-05,
+          0.0
+        ],
+        "offset_x": 0.0190056,
+        "yaw": 0.0
+      },
+      "pose_sha256": "0faf735b50e2d0b63d6b29469891dd899426bcb01f77c76e6a1cbae8da439cfe",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73103,
+      "layout": "continual_l3_01_73103",
+      "definition": {
+        "variant": 73103,
+        "translation": [
+          0.0067814,
+          0.0075264,
+          0.0
+        ],
+        "offset_x": 0.0261571,
+        "yaw": 0.0
+      },
+      "pose_sha256": "370a1fb31b078cb0f20fe0380074b03fd9f631ac3e67a5855142137d0ec2a288",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73104,
+      "layout": "continual_l3_01_73104",
+      "definition": {
+        "variant": 73104,
+        "translation": [
+          -0.0099668,
+          0.0062266,
+          0.0
+        ],
+        "offset_x": 0.0233458,
+        "yaw": 0.0
+      },
+      "pose_sha256": "8a85695d219123571a998e0c602f2e4db2c553b1027eac6abe35a0ccf7983387",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73105,
+      "layout": "continual_l3_01_73105",
+      "definition": {
+        "variant": 73105,
+        "translation": [
+          -0.0046035,
+          -0.007422,
+          0.0
+        ],
+        "offset_x": 0.030782,
+        "yaw": 0.0
+      },
+      "pose_sha256": "88d584777beb010edf6b3f371e50d4fb319ea0e138f94e436cac6cc764e9542f",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73106,
+      "layout": "continual_l3_01_73106",
+      "definition": {
+        "variant": 73106,
+        "translation": [
+          -0.0019021,
+          0.004344,
+          0.0
+        ],
+        "offset_x": 0.0316937,
+        "yaw": 0.0
+      },
+      "pose_sha256": "f5d419d414c17ec3e83b2d671cfc3a4ecac639561d01da09b952aeac8c97e880",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73107,
+      "layout": "continual_l3_01_73107",
+      "definition": {
+        "variant": 73107,
+        "translation": [
+          0.0032346,
+          -0.0077123,
+          0.0
+        ],
+        "offset_x": 0.0306203,
+        "yaw": 0.0
+      },
+      "pose_sha256": "26f60b4d3dbfbcc91321d70d88f7c27de3896b9af84630ff8c1c6b2e1d4209bf",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73108,
+      "layout": "continual_l3_01_73108",
+      "definition": {
+        "variant": 73108,
+        "translation": [
+          -0.0095212,
+          0.003619,
+          0.0
+        ],
+        "offset_x": 0.0093046,
+        "yaw": 0.0
+      },
+      "pose_sha256": "7806dafa6cd5da1663f5524aff4e38cb24f2086efb6dea91f2dd12d2215eddf3",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    },
+    {
+      "seed": 73109,
+      "layout": "continual_l3_01_73109",
+      "definition": {
+        "variant": 73109,
+        "translation": [
+          0.0103563,
+          0.005823,
+          0.0
+        ],
+        "offset_x": 0.0300733,
+        "yaw": 0.0
+      },
+      "pose_sha256": "07d84729a37080d329a3416e44bfae254f2a2b27f4ad8fd577a3703f60240bfd",
+      "config_sha256": "3397c8900ce32421265e190151229e1b7d3325e0896a81936976dbddfe951b6b",
+      "runtime_sha256": "931ae1fe781e20b1b01ca5e2c20a28be3125dfa7d33e1ddccd960711e2f2d23c"
+    }
+  ]
+}

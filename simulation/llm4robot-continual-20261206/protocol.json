@@ -1,0 +1,264 @@
+{
+  "benchmark": "LLM4Robot-Bench",
+  "model": "gpt-6.2-sol",
+  "executor_effort": "high",
+  "learner_effort": "xhigh",
+  "service_tier_requested": "fast",
+  "tasks": [
+    {
+      "task": "L2-01",
+      "instruction": "Pick up the black pen with the right arm, then grasp the cap with the left arm and pull it off along the pen’s axis.\n",
+      "horizon": 60,
+      "layout_sha256": "b322bb1fc599f0bc156816ab20e46cface039a9d9e66ba91fadc768835016809",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L2-02",
+      "instruction": "Hold the top book steady with the right arm and pull the middle book out 5 cm with the left arm.\n",
+      "horizon": 60,
+      "layout_sha256": "1cee135d8fdcb33b77e7d718cbf5273c29b1bda2d98ae4b727ab432a3c358cd8",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L1-03",
+      "instruction": "Use the left arm to hang the hat on the lowest rod through its head opening.\n",
+      "horizon": 60,
+      "layout_sha256": "3d786c9562c25460a82f7bb6d82614a3cd14c0a91241328948eaefc9ca9ab42c",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L2-05",
+      "instruction": "Use the left arm to pull the partially open top drawer out another 5 cm, then push it back to its original position.\n",
+      "horizon": 60,
+      "layout_sha256": "abacebfb1984e0a7e570385f788728f30b2662c8dd707968cec5fb5d901cb34b",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L3-01",
+      "instruction": "The bottle body is fixed to the table. Unscrew the cap with the right arm, then lift the cap 3–5 cm away from the bottle opening.\n",
+      "horizon": 60,
+      "layout_sha256": "30fb345f3e7f9b4856d342da516b00fbdf0f30bb6b9a8d773a479f32d01e8fb5",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L3-03",
+      "instruction": "Use both grippers to push the two stacked books from one black rectangle fully into the other, rotating the stack one full turn along the way. Keep the books stacked on the table without grasping or lifting them.\n",
+      "horizon": 60,
+      "layout_sha256": "91c5c54eb862e73cb889bf0bb8b63b438fdabcf90c5ba0839d6409c84afa8b32",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L3-04",
+      "instruction": "Pick up the brush next to the green box with the left arm and use it to sweep all three blue blocks into the fixed dustpan. The right arm observes. All three blocks must be inside the pan and supported by it. Keep the dustpan fixed and do not manipulate blocks directly with the grippers. Setting down the brush is not required.\n",
+      "horizon": 60,
+      "layout_sha256": "3ff1549ebee6764d98bd83b0cf2a70c104ca7db3b514894e8c1830fe5158d68a",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    },
+    {
+      "task": "L3-02",
+      "instruction": "Pick up and hold the threaded rod steady with the right arm, then unscrew the hex nut counterclockwise with the left arm until it comes off.\n",
+      "horizon": 60,
+      "layout_sha256": "194ee48217c2d283d54be582ed99086cea660e3d9ab225cff3b9365a77032e88",
+      "development_seeds": [
+        73000,
+        73001,
+        73002,
+        73003,
+        73004,
+        73005,
+        73006,
+        73007,
+        73008,
+        73009
+      ],
+      "heldout_seeds": [
+        73100,
+        73101,
+        73102,
+        73103,
+        73104,
+        73105,
+        73106,
+        73107,
+        73108,
+        73109
+      ]
+    }
+  ],
+  "learner_wall_s": 240,
+  "executor_wall_s": 900,
+  "executor_turns": 40,
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "development_episodes": 80,
+  "heldout_episodes": 80,
+  "library_checkpoint": 10,
+  "initial_library": "empty",
+  "only_public_observations": true,
+  "meta_skill_sha256": "b66d62f1cbf3533aa1a40f77e4b933697f26c740c6475fc162da15372185482f"
+}

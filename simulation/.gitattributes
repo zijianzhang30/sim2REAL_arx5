@@ -1,0 +1,4 @@
+# These are byte-for-byte frozen inputs verified by source.sha256 and frozen.sha256.
+biforge/** -text
+simpleharness-biforge-*/** -text
+simpleharness-independent-v5-fast-*/** -text

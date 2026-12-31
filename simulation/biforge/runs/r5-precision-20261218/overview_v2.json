@@ -1,0 +1,412 @@
+{
+  "schema": "r5-overview-v1",
+  "width": 1280,
+  "height": 954,
+  "intrinsics": [
+    [
+      930.8776156213771,
+      0.0,
+      642.1886416808067
+    ],
+    [
+      0.0,
+      930.8776156213771,
+      485.5862487876495
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_world": [
+    [
+      0.9980463088648046,
+      0.013305748883178096,
+      -0.061045248856863174,
+      0.15672792677097327
+    ],
+    [
+      0.05911998745957579,
+      -0.5171542268329103,
+      0.8538479564604188,
+      0.6062526530417656
+    ],
+    [
+      -0.02020872198131658,
+      -0.8557887956239623,
+      -0.5169305029115324,
+      1.395533978043241
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "stats": [
+    {
+      "arm": "right",
+      "index": 0,
+      "split": "fit",
+      "opening": 0.02428570047153958,
+      "n": 5059,
+      "surface_median_mm": 0.30305583435342914,
+      "surface_p90_mm": 0.5659829451217304,
+      "within_2mm": 0.9962443170587073
+    },
+    {
+      "arm": "right",
+      "index": 0,
+      "split": "fit",
+      "opening": 0.9999948420694895,
+      "n": 5632,
+      "surface_median_mm": 0.30767833223807617,
+      "surface_p90_mm": 0.570192584264853,
+      "within_2mm": 0.9966264204545454
+    },
+    {
+      "arm": "right",
+      "index": 1,
+      "split": "fit",
+      "opening": 0.9999986205782209,
+      "n": 6764,
+      "surface_median_mm": 0.30574202734276584,
+      "surface_p90_mm": 0.5579471628851018,
+      "within_2mm": 0.9989651094027203
+    },
+    {
+      "arm": "right",
+      "index": 1,
+      "split": "fit",
+      "opening": 6.317604725073319e-06,
+      "n": 7057,
+      "surface_median_mm": 0.3059882575671618,
+      "surface_p90_mm": 0.5634174606190155,
+      "within_2mm": 0.998157857446507
+    },
+    {
+      "arm": "right",
+      "index": 2,
+      "split": "fit",
+      "opening": 1.1112605794291344e-05,
+      "n": 6924,
+      "surface_median_mm": 0.30828432110752896,
+      "surface_p90_mm": 0.5623217079928619,
+      "within_2mm": 0.997689196995956
+    },
+    {
+      "arm": "right",
+      "index": 2,
+      "split": "fit",
+      "opening": 0.9999994188547133,
+      "n": 8277,
+      "surface_median_mm": 0.3047044051286791,
+      "surface_p90_mm": 0.5643256094718725,
+      "within_2mm": 0.9981877491844872
+    },
+    {
+      "arm": "right",
+      "index": 3,
+      "split": "fit",
+      "opening": 1.0,
+      "n": 6702,
+      "surface_median_mm": 0.30750326601292444,
+      "surface_p90_mm": 0.5605191600971482,
+      "within_2mm": 0.9989555356609967
+    },
+    {
+      "arm": "right",
+      "index": 3,
+      "split": "fit",
+      "opening": 1.966906256914821e-07,
+      "n": 5612,
+      "surface_median_mm": 0.3091243261502871,
+      "surface_p90_mm": 0.5587237074581666,
+      "within_2mm": 0.9989308624376336
+    },
+    {
+      "arm": "right",
+      "index": 4,
+      "split": "fit",
+      "opening": 1.570880669987673e-06,
+      "n": 7197,
+      "surface_median_mm": 0.3084241346160497,
+      "surface_p90_mm": 0.5693898555097423,
+      "within_2mm": 0.9970821175489787
+    },
+    {
+      "arm": "right",
+      "index": 4,
+      "split": "fit",
+      "opening": 0.999998567359788,
+      "n": 7555,
+      "surface_median_mm": 0.3092596823398554,
+      "surface_p90_mm": 0.5670391121405893,
+      "within_2mm": 0.9980145598941098
+    },
+    {
+      "arm": "right",
+      "index": 5,
+      "split": "fit",
+      "opening": 1.0,
+      "n": 7136,
+      "surface_median_mm": 0.3080275843340921,
+      "surface_p90_mm": 0.5612686776451365,
+      "within_2mm": 0.9988789237668162
+    },
+    {
+      "arm": "right",
+      "index": 5,
+      "split": "fit",
+      "opening": 6.71803567696218e-06,
+      "n": 5998,
+      "surface_median_mm": 0.3045662198583579,
+      "surface_p90_mm": 0.5669539864423409,
+      "within_2mm": 0.9968322774258086
+    },
+    {
+      "arm": "right",
+      "index": 6,
+      "split": "check",
+      "opening": 4.0627199382470275e-07,
+      "n": 8826,
+      "surface_median_mm": 0.3032163228688738,
+      "surface_p90_mm": 0.5620660935839331,
+      "within_2mm": 0.9990935871289373
+    },
+    {
+      "arm": "right",
+      "index": 6,
+      "split": "check",
+      "opening": 0.9999983012676238,
+      "n": 8762,
+      "surface_median_mm": 0.30957501444341445,
+      "surface_p90_mm": 0.5645518900243335,
+      "within_2mm": 0.9993152248345126
+    },
+    {
+      "arm": "right",
+      "index": 7,
+      "split": "check",
+      "opening": 0.9999998978206088,
+      "n": 9131,
+      "surface_median_mm": 0.30662190158186353,
+      "surface_p90_mm": 0.5586548941814758,
+      "within_2mm": 0.9989048297010185
+    },
+    {
+      "arm": "right",
+      "index": 7,
+      "split": "check",
+      "opening": 6.084049708476867e-07,
+      "n": 8640,
+      "surface_median_mm": 0.30307946309682526,
+      "surface_p90_mm": 0.5599977379866847,
+      "within_2mm": 0.9987268518518518
+    },
+    {
+      "arm": "right",
+      "index": 8,
+      "split": "check",
+      "opening": 5.141762228687087e-06,
+      "n": 5423,
+      "surface_median_mm": 0.3055710569836173,
+      "surface_p90_mm": 0.5661264719237145,
+      "within_2mm": 0.9981560022127973
+    },
+    {
+      "arm": "right",
+      "index": 8,
+      "split": "check",
+      "opening": 0.9999997913837432,
+      "n": 6262,
+      "surface_median_mm": 0.3069478058470085,
+      "surface_p90_mm": 0.5582155072422766,
+      "within_2mm": 0.998403066113063
+    },
+    {
+      "arm": "left",
+      "index": 0,
+      "split": "fit",
+      "opening": 0.024285679683089253,
+      "n": 5614,
+      "surface_median_mm": 0.310420961449677,
+      "surface_p90_mm": 0.5755112998748609,
+      "within_2mm": 0.9969718560741004
+    },
+    {
+      "arm": "left",
+      "index": 0,
+      "split": "fit",
+      "opening": 0.9999947356326239,
+      "n": 6238,
+      "surface_median_mm": 0.3123713562069573,
+      "surface_p90_mm": 0.5645951590078648,
+      "within_2mm": 0.9972747675537031
+    },
+    {
+      "arm": "left",
+      "index": 1,
+      "split": "fit",
+      "opening": 1.0,
+      "n": 7258,
+      "surface_median_mm": 0.3120546467878602,
+      "surface_p90_mm": 0.5653381943967977,
+      "within_2mm": 0.9988977679801598
+    },
+    {
+      "arm": "left",
+      "index": 1,
+      "split": "fit",
+      "opening": 2.394223232369898e-06,
+      "n": 7593,
+      "surface_median_mm": 0.30846411765636705,
+      "surface_p90_mm": 0.5638379837753215,
+      "within_2mm": 0.9982878967470038
+    },
+    {
+      "arm": "left",
+      "index": 2,
+      "split": "fit",
+      "opening": 4.88919023362249e-06,
+      "n": 8101,
+      "surface_median_mm": 0.30942463511879553,
+      "surface_p90_mm": 0.5648138771539819,
+      "within_2mm": 0.9983952598444636
+    },
+    {
+      "arm": "left",
+      "index": 2,
+      "split": "fit",
+      "opening": 0.9999988334519522,
+      "n": 9886,
+      "surface_median_mm": 0.3081649472323055,
+      "surface_p90_mm": 0.5656349770950079,
+      "within_2mm": 0.9986850091037831
+    },
+    {
+      "arm": "left",
+      "index": 3,
+      "split": "fit",
+      "opening": 1.0,
+      "n": 7413,
+      "surface_median_mm": 0.30834168982370236,
+      "surface_p90_mm": 0.562429908878789,
+      "within_2mm": 0.9986510184810468
+    },
+    {
+      "arm": "left",
+      "index": 3,
+      "split": "fit",
+      "opening": 2.7905350601693205e-06,
+      "n": 6311,
+      "surface_median_mm": 0.3075100755124924,
+      "surface_p90_mm": 0.5565492789183708,
+      "within_2mm": 0.9993661860244019
+    },
+    {
+      "arm": "left",
+      "index": 4,
+      "split": "fit",
+      "opening": 1.702508838669863e-06,
+      "n": 8011,
+      "surface_median_mm": 0.31315316824213735,
+      "surface_p90_mm": 0.5632394537653349,
+      "within_2mm": 0.9981275745849457
+    },
+    {
+      "arm": "left",
+      "index": 4,
+      "split": "fit",
+      "opening": 0.9999998446021761,
+      "n": 8400,
+      "surface_median_mm": 0.3088693954966398,
+      "surface_p90_mm": 0.5702960940910885,
+      "within_2mm": 0.9979761904761905
+    },
+    {
+      "arm": "left",
+      "index": 5,
+      "split": "fit",
+      "opening": 0.9999987270150865,
+      "n": 8704,
+      "surface_median_mm": 0.307692661322646,
+      "surface_p90_mm": 0.5590900921691647,
+      "within_2mm": 0.9995404411764706
+    },
+    {
+      "arm": "left",
+      "index": 5,
+      "split": "fit",
+      "opening": 2.7960922466263577e-07,
+      "n": 7349,
+      "surface_median_mm": 0.30630936524958075,
+      "surface_p90_mm": 0.5611480510231487,
+      "within_2mm": 0.9993196353245339
+    },
+    {
+      "arm": "left",
+      "index": 6,
+      "split": "check",
+      "opening": 1.4710497201316943e-06,
+      "n": 9872,
+      "surface_median_mm": 0.30584947293814274,
+      "surface_p90_mm": 0.5621672893216869,
+      "within_2mm": 0.9990883306320908
+    },
+    {
+      "arm": "left",
+      "index": 6,
+      "split": "check",
+      "opening": 1.0,
+      "n": 9841,
+      "surface_median_mm": 0.30732326144674155,
+      "surface_p90_mm": 0.5598052601765517,
+      "within_2mm": 0.9982725332791383
+    },
+    {
+      "arm": "left",
+      "index": 7,
+      "split": "check",
+      "opening": 0.9999992591994148,
+      "n": 10506,
+      "surface_median_mm": 0.30818958607515773,
+      "surface_p90_mm": 0.5625881252973909,
+      "within_2mm": 0.998667428136303
+    },
+    {
+      "arm": "left",
+      "index": 7,
+      "split": "check",
+      "opening": 8.440598188639926e-07,
+      "n": 9817,
+      "surface_median_mm": 0.3108272115632345,
+      "surface_p90_mm": 0.5674935050419055,
+      "within_2mm": 0.9985739024141795
+    },
+    {
+      "arm": "left",
+      "index": 8,
+      "split": "check",
+      "opening": 4.201350378707502e-06,
+      "n": 6414,
+      "surface_median_mm": 0.31024863769558586,
+      "surface_p90_mm": 0.5583252236712068,
+      "within_2mm": 0.9996881821016527
+    },
+    {
+      "arm": "left",
+      "index": 8,
+      "split": "check",
+      "opening": 0.9999991527625491,
+      "n": 7450,
+      "surface_median_mm": 0.31162882873900266,
+      "surface_p90_mm": 0.5551782966603235,
+      "within_2mm": 0.9994630872483221
+    }
+  ],
+  "skipped": [],
+  "accepted": true
+}

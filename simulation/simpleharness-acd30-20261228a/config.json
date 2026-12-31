@@ -1,0 +1,195 @@
+{
+  "scope": "simulation",
+  "tasks": [
+    "L3-02",
+    "L3-03"
+  ],
+  "layout_sequence": [
+    73006,
+    73007,
+    73008,
+    73100,
+    73101
+  ],
+  "service": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "service_tier": "priority"
+  },
+  "profile": "tuojing",
+  "nut": {
+    "profile": "grip_v1",
+    "static_friction": 1.2,
+    "dynamic_friction": 1.0,
+    "engagement_m": 0.0015,
+    "start": "one_turn",
+    "finger_colliders": 4,
+    "asset_sha256": "849f3748d1689c06ef356ee0288263511e4e1362b1d0f6e18dc3f1eeff6a2605"
+  },
+  "common": {
+    "SH_HARNESS": "shared-v1",
+    "R5_STAGE": "I",
+    "R5_POLICY_TURNS": "40",
+    "R5_MAX_DECISIONS": "120",
+    "R5_POLICY_SECONDS": "4800",
+    "R5_GENERAL": "1",
+    "R5_ZERO_SHOT": "1",
+    "R5_GOAL_CHECK": "1",
+    "R5_SUITE": "december"
+  },
+  "modes": {
+    "A": "none",
+    "B": "procedure",
+    "C": "physical",
+    "D": "recovery",
+    "E": "executable",
+    "F": "physical_only",
+    "G": "recovery_only",
+    "H": "helpers_only"
+  },
+  "scenes": {
+    "L3-02-73006": {
+      "pose": "ed94d3a44d6985fce4fb06211f61d6f5c14b0229ece5ef4a10d1249370e6bae2",
+      "layout": "9c7146b3111dc3540768aca327f14ea6162ab8c10b3fd8d1bbdbf6837cf5e1dd"
+    },
+    "L3-02-73007": {
+      "pose": "4edbdd5874f267d7bed1f8f8885b81c7ea53b98fbf260f32790ebe6fcff88596",
+      "layout": "2e0c1c3914033d2efb4e033ad306c9d8169a4c8d76654a8adf962efa4c912178"
+    },
+    "L3-02-73008": {
+      "pose": "9bc75ec72076f0ab4a393f4a83598a3cef04a9fb13b01ae88eef41437065e68a",
+      "layout": "9d2a3d3b490809380f4e422751ef20b5bf0aecdac1a2ffe716bd846144b6dbb2"
+    },
+    "L3-02-73100": {
+      "pose": "482dc6365baaa0e3d5198fac2e59e09fbb126eeace29f9e7f8a165f5c577ee23",
+      "layout": "e2b05610849c05df778864fbbd0d150bd4b9f1c9951b8831957f62a8e9ae8d66"
+    },
+    "L3-02-73101": {
+      "pose": "022ee3653ca32ae10cba8ccd17eca1a373eb1bfc33c453ad8f466965bb316c98",
+      "layout": "71c2ac81f4c919b303aef661ee6670d2316629e64ac5ccf3fdc94015ac55ff76"
+    },
+    "L3-03-73006": {
+      "pose": "1dc08de83126b8bf093e98b77c94ce62aa20c2e85d5aac02ee6eab512cb1f6af",
+      "layout": 0.0079054
+    },
+    "L3-03-73007": {
+      "pose": "c156b9009e96a7ff8c9b02d4e82915c5a6ff96d44de5b5e49e954872901f532c",
+      "layout": 0.0110764
+    },
+    "L3-03-73008": {
+      "pose": "97798a5638ed90a6ba7a5dda5c407584f6596c8cd3f3df40df1271e4b48dcf0c",
+      "layout": 0.0075831
+    },
+    "L3-03-73100": {
+      "pose": "c77610ef7e9f0b3b3fa774b9942d79239fc21de0890e24a5726ba6a34c1432f1",
+      "layout": 0.0178774
+    },
+    "L3-03-73101": {
+      "pose": "a5fd46767d5313160883337ec6d25c1b5d15e3cbcf961969560006b2a6e5bef9",
+      "layout": 0.0336044
+    }
+  },
+  "reference": "frozen R5 stage I",
+  "per_task": [
+    {
+      "task": "L3-02",
+      "seed": 73006,
+      "settings": {
+        "R5_DEV_SEED": "73006",
+        "R5_CONTACT_PROFILE": "grip_v1",
+        "R5_NUT_START": "one_turn",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-02",
+      "seed": 73007,
+      "settings": {
+        "R5_DEV_SEED": "73007",
+        "R5_CONTACT_PROFILE": "grip_v1",
+        "R5_NUT_START": "one_turn",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-02",
+      "seed": 73008,
+      "settings": {
+        "R5_DEV_SEED": "73008",
+        "R5_CONTACT_PROFILE": "grip_v1",
+        "R5_NUT_START": "one_turn",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-02",
+      "seed": 73100,
+      "settings": {
+        "R5_DEV_SEED": "73100",
+        "R5_CONTACT_PROFILE": "grip_v1",
+        "R5_NUT_START": "one_turn",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-02",
+      "seed": 73101,
+      "settings": {
+        "R5_DEV_SEED": "73101",
+        "R5_CONTACT_PROFILE": "grip_v1",
+        "R5_NUT_START": "one_turn",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-03",
+      "seed": 73006,
+      "settings": {
+        "R5_DEV_SEED": "73006",
+        "R5_CONTACT_PROFILE": "stock",
+        "R5_NUT_START": "original",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-03",
+      "seed": 73007,
+      "settings": {
+        "R5_DEV_SEED": "73007",
+        "R5_CONTACT_PROFILE": "stock",
+        "R5_NUT_START": "original",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-03",
+      "seed": 73008,
+      "settings": {
+        "R5_DEV_SEED": "73008",
+        "R5_CONTACT_PROFILE": "stock",
+        "R5_NUT_START": "original",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-03",
+      "seed": 73100,
+      "settings": {
+        "R5_DEV_SEED": "73100",
+        "R5_CONTACT_PROFILE": "stock",
+        "R5_NUT_START": "original",
+        "R5_SUITE": "december"
+      }
+    },
+    {
+      "task": "L3-03",
+      "seed": 73101,
+      "settings": {
+        "R5_DEV_SEED": "73101",
+        "R5_CONTACT_PROFILE": "stock",
+        "R5_NUT_START": "original",
+        "R5_SUITE": "december"
+      }
+    }
+  ]
+}

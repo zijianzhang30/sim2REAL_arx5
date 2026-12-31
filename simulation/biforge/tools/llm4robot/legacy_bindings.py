@@ -1,0 +1,1 @@
+../../simpleharness/adapters/llm4robot/legacy_bindings.py

@@ -1,0 +1,1 @@
+../../biforge/tools/duplex_libero.py

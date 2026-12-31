@@ -1,0 +1,349 @@
+{
+  "task": "L2-01",
+  "instruction": "Pick up the black pen with the right arm, then grasp the cap with the left arm and pull it off along the pen’s axis.\n",
+  "native_registry_id": "L2-01",
+  "development": [
+    {
+      "seed": 73000,
+      "layout": "continual_l2_01_73000",
+      "definition": {
+        "variant": 73000,
+        "translation": [
+          -0.0105387,
+          -0.0002196,
+          0.0
+        ],
+        "offset_x": 0.0348124,
+        "yaw": 0.0
+      },
+      "pose_sha256": "06c55b6950bf7c475ab75bc3b67aed8021d734b08875ecb16f03b1c9eaa36895",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73001,
+      "layout": "continual_l2_01_73001",
+      "definition": {
+        "variant": 73001,
+        "translation": [
+          -0.0067969,
+          -0.0004577,
+          0.0
+        ],
+        "offset_x": 0.0161912,
+        "yaw": 0.0
+      },
+      "pose_sha256": "3f573c1df88a94cbeeea7c29b4a8a308427b7f8961e70b4b223c4f2c307701f5",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73002,
+      "layout": "continual_l2_01_73002",
+      "definition": {
+        "variant": 73002,
+        "translation": [
+          -0.0119469,
+          -0.0031244,
+          0.0
+        ],
+        "offset_x": 0.0166938,
+        "yaw": 0.0
+      },
+      "pose_sha256": "f1bf56a43b58af7ec0b8c1ec56ebd0cf9483ae8f55d863c3a7110eaaba8f1ead",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73003,
+      "layout": "continual_l2_01_73003",
+      "definition": {
+        "variant": 73003,
+        "translation": [
+          0.007902,
+          -0.0057253,
+          0.0
+        ],
+        "offset_x": 0.0338103,
+        "yaw": 0.0
+      },
+      "pose_sha256": "74df53f15761bce3aa73815fd952830699aa64bb5ad9e32c308019c150e3908c",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73004,
+      "layout": "continual_l2_01_73004",
+      "definition": {
+        "variant": 73004,
+        "translation": [
+          -0.0080241,
+          0.0115426,
+          0.0
+        ],
+        "offset_x": 0.02381,
+        "yaw": 0.0
+      },
+      "pose_sha256": "db98c8b607ae57c349a20294c46566f42ed2d2108d6c432e9a560ef78e6cf08b",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73005,
+      "layout": "continual_l2_01_73005",
+      "definition": {
+        "variant": 73005,
+        "translation": [
+          -0.010439,
+          0.0049486,
+          0.0
+        ],
+        "offset_x": 0.0310948,
+        "yaw": 0.0
+      },
+      "pose_sha256": "6b2874b89d434929115ef105a59a00f0fca2caed72aac13884c2f48bf37aa4ef",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73006,
+      "layout": "continual_l2_01_73006",
+      "definition": {
+        "variant": 73006,
+        "translation": [
+          -0.0030697,
+          0.0022851,
+          0.0
+        ],
+        "offset_x": 0.0112554,
+        "yaw": 0.0
+      },
+      "pose_sha256": "3344eec0ab60273b391bc2e58eccf5ab70a095d1b44a5a94183b10b614d5537d",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73007,
+      "layout": "continual_l2_01_73007",
+      "definition": {
+        "variant": 73007,
+        "translation": [
+          -0.0101389,
+          0.0114253,
+          0.0
+        ],
+        "offset_x": 0.0125468,
+        "yaw": 0.0
+      },
+      "pose_sha256": "bf4556077f1fd463622f6fd8d7805f98776f9bc598ef7f6b9679465a2fc6f6ad",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73008,
+      "layout": "continual_l2_01_73008",
+      "definition": {
+        "variant": 73008,
+        "translation": [
+          -0.0012225,
+          0.0107381,
+          0.0
+        ],
+        "offset_x": 0.0199567,
+        "yaw": 0.0
+      },
+      "pose_sha256": "b12b1f6fb6b44f9df2126bf59b1b0011a80a6086dd351c7dcfa749cb206da41a",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73009,
+      "layout": "continual_l2_01_73009",
+      "definition": {
+        "variant": 73009,
+        "translation": [
+          -0.0067432,
+          -0.0069123,
+          0.0
+        ],
+        "offset_x": 0.0339283,
+        "yaw": 0.0
+      },
+      "pose_sha256": "e35c5b538f3aa98c8c79067c7f17be57a771fe6a5842df236d2c03d7a1df6945",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    }
+  ],
+  "heldout": [
+    {
+      "seed": 73100,
+      "layout": "continual_l2_01_73100",
+      "definition": {
+        "variant": 73100,
+        "translation": [
+          0.0107271,
+          0.0051411,
+          0.0
+        ],
+        "offset_x": 0.0167216,
+        "yaw": 0.0
+      },
+      "pose_sha256": "0e33750a863f11031e6f37015f4e6476f5a026b96c4149a255839a26c9d1a986",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73101,
+      "layout": "continual_l2_01_73101",
+      "definition": {
+        "variant": 73101,
+        "translation": [
+          0.00851,
+          0.0018511,
+          0.0
+        ],
+        "offset_x": 0.0263404,
+        "yaw": 0.0
+      },
+      "pose_sha256": "8dda3861092b1b51bdb257e49c2360f316b5ebbab0eae9b0c4b4e560e1b7e703",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73102,
+      "layout": "continual_l2_01_73102",
+      "definition": {
+        "variant": 73102,
+        "translation": [
+          0.0081482,
+          0.0102556,
+          0.0
+        ],
+        "offset_x": 0.012276,
+        "yaw": 0.0
+      },
+      "pose_sha256": "dd76f255017585b26429f55a29c9898fe1f7f102dbed286f3387213e98e89fae",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73103,
+      "layout": "continual_l2_01_73103",
+      "definition": {
+        "variant": 73103,
+        "translation": [
+          -0.0108885,
+          -0.0093021,
+          0.0
+        ],
+        "offset_x": 0.0153239,
+        "yaw": 0.0
+      },
+      "pose_sha256": "c8745b314440b3746647b41bf1a43f8e84af285760d68dfc82302f294dfb3b26",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73104,
+      "layout": "continual_l2_01_73104",
+      "definition": {
+        "variant": 73104,
+        "translation": [
+          -0.0054399,
+          0.0031608,
+          0.0
+        ],
+        "offset_x": 0.0099289,
+        "yaw": 0.0
+      },
+      "pose_sha256": "67b25f55f5a706eb405693f6f0253c69e4a6665e7024073e2a47155fb68029ae",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73105,
+      "layout": "continual_l2_01_73105",
+      "definition": {
+        "variant": 73105,
+        "translation": [
+          -0.006938,
+          0.0052415,
+          0.0
+        ],
+        "offset_x": 0.0238596,
+        "yaw": 0.0
+      },
+      "pose_sha256": "5ff1cf7272e352f1488c9890891e527750807d3cc4cfe8b67cbea2a14e9e75ab",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73106,
+      "layout": "continual_l2_01_73106",
+      "definition": {
+        "variant": 73106,
+        "translation": [
+          -0.0039902,
+          -0.0069023,
+          0.0
+        ],
+        "offset_x": 0.0180625,
+        "yaw": 0.0
+      },
+      "pose_sha256": "6a1b11bd1ca43aa8c688b9704213eca4adfb03934cbbacf4144807d0d9e42984",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73107,
+      "layout": "continual_l2_01_73107",
+      "definition": {
+        "variant": 73107,
+        "translation": [
+          0.0112253,
+          -0.000374,
+          0.0
+        ],
+        "offset_x": 0.0220802,
+        "yaw": 0.0
+      },
+      "pose_sha256": "9bb3503601cd0473c6504d537cab99ee0b2c25e68c166c0b4ffa4d6838f25477",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73108,
+      "layout": "continual_l2_01_73108",
+      "definition": {
+        "variant": 73108,
+        "translation": [
+          -0.0033167,
+          -0.0077541,
+          0.0
+        ],
+        "offset_x": 0.0127322,
+        "yaw": 0.0
+      },
+      "pose_sha256": "18c6cb0ebbbc9accee7c929509da13554f87114743494179d0e1e0bebd2c03ea",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    },
+    {
+      "seed": 73109,
+      "layout": "continual_l2_01_73109",
+      "definition": {
+        "variant": 73109,
+        "translation": [
+          0.0074244,
+          -0.0087094,
+          0.0
+        ],
+        "offset_x": 0.0090774,
+        "yaw": 0.0
+      },
+      "pose_sha256": "c46c93a425e6b93cd7ef1e8ebc22ccc5ce428bb7105a32dc13e28e568d5f760c",
+      "config_sha256": "7657446b450a1fdd8fe02cd7dac0f7deaabb6e0d0ba7e3d0069f1f8c3a02e076",
+      "runtime_sha256": "0cb24c0c22527f4d516cdbda5e14ad53731af8f2774c1019f0232a0f3ac8f792"
+    }
+  ]
+}
