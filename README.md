@@ -1,5 +1,11 @@
 # sim2REAL_arx5
 
+**L1-04 真机执行接口**　[现场检查、协议和限制](docs/BIFORGE_V5_BENCH.md) · [默认只读检查](biforge-v5-bench)
+
+**五任务仿真适配**　[运行说明、对照条件及只读回放](docs/BIFORGE_V5.md) · [入口](biforge-v5)
+
+**R5 真机标定**　[深度采集、拟合与验收](docs/R5_CALIBRATION.md) · [只读入口](biforge-calibrate)
+
 用同一套 ARX5 工作站比较不同的机器人操作方法。每次由一种方法接管一个回合。实验员在工作站核对物理臂、画面、保持状态和任务初态，回合结束后从三路录像和现场结果独立判分。
 
 **BiForge 分支**　[真机接入和离线导出](docs/BIFORGE.md) · [7803 完整仿真模板](simulation/README.md) · [真机源码](harnesses/biforge)
@@ -13,7 +19,7 @@
 | HexaShell | [R5 Robot 回调](harnesses/hexashell.py) | 对接原版 Robot 的 state、image、look、move_to、gripper | 接入原 Episode、隔离 Cell 和模型循环，验证物理基座坐标 |
 | BiForge（原 SimpleHarness） | [单回合 Runner](harnesses/biforge/runner.py) | 共用仿真核心、三路 RGB、隔离 Cell、静态 Skill、人工换臂 | 真机标定、动作复审和物理验收，L3-03 仅预检 |
 
-HexaShell 的完整策略循环由外部仿真工程提供。每种方法保留自己的提示、工具语义和推理流程。BiForge 的八项指令从仿真协议加载。各方法共用[物理臂映射](station/workbench_arms.py)和 [v2 复审宿主](station/tools/held_policy_review.py)。
+HexaShell 的完整策略循环由外部仿真工程提供。每种方法保留自己的提示、工具语义和推理流程。BiForge 的八项指令从仿真协议加载。原有各方法共用[物理臂映射](station/workbench_arms.py)和 [v2 复审宿主](station/tools/held_policy_review.py)。
 
 ## 从离线检查开始
 

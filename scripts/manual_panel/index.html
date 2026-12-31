@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="panel-key" content="__NONCE__"><title>R5 · 真机手动调整</title><link rel="stylesheet" href="/panel.css"><script defer src="/panel.js"></script></head>
+<body><header><div class="row"><strong><span>R5</span>　真机手动调整</strong><a href="http://127.0.0.1:8768/" target="_blank" rel="noopener">三路只读监视 ↗</a></div></header>
+<main><div class="row"><h1>双臂准备</h1><small id="stamp">正在读取实测反馈</small></div>
+<section id="notice" role="status"><b id="phase">仅读取状态</b><p id="detail">网页不能使能机械臂。每段调整都需要现场终端复核。</p></section>
+<div class="pair" id="cards"></div>
+<section><div class="row"><h2>单步调整</h2><small>沿所选臂基座坐标轴，旋转中心为工作站 TCP</small></div>
+<div class="controls"><label>操作臂<select id="arm"><option value="left">左臂 · 画面右侧</option><option value="right">右臂 · 画面左侧</option></select></label>
+<label>平移步长<select id="mm"><option>1 mm</option><option>2 mm</option><option>5 mm</option></select></label>
+<label>旋转步长<select id="deg"><option>1°</option><option>2°</option></select></label></div>
+<div class="axes" id="axes"></div><div class="row bottom"><b id="selected">请选择调整方向</b><button class="submit" id="send" disabled>提交终端复核</button></div>
+<p id="response" role="status"></p></section>
+<section class="notes"><h2>现场交接</h2><p>仅在独立手动会话内接收提议。现场人员核对相机、空爪、桌面、线缆和整段路径后，在终端单独确认。网页不能急停。</p>
+<p>等待下一段时在终端按回车退出。退出后工作站仍可能保持使能。自动实验需单独启动并重新采样。</p>
+<p>净空值为 V5 估算，上限显示 50 mm，不包含人员、桌面及线缆。负值表示模型干涉预警。</p></section></main></body></html>

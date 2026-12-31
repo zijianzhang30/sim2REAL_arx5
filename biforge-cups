@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# One attended terminal for cold startup, prepared-position return, and L1-04.
+set -euo pipefail
+umask 077
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+repo=$PWD
+station="$HOME/llm4robot-v2/third-party/GPT6-ARX5/station"
+runtime="/run/user/$UID/r5-bench"
+fail() { echo "$*" >&2; exit 1; }
+
+trial_mode=()
+case "$#:${1-}" in
+    0:) check_only=0 ;;
+    1:--continuous) check_only=0; trial_mode=(--continuous) ;;
+    2:--continuous) [[ "$2" == --rgbd ]] || fail "未知选项"; check_only=0; trial_mode=(--continuous --rgbd) ;;
+    1:--check-only) check_only=1 ;;
+    1:--help|1:-h)
+        echo '用法：./station cups 或 ./biforge-cups [--check-only | --continuous [--rgbd]]'
+        echo '--rgbd 要求全局深度和独立标定核验通过，失败时不会降级执行。'
+        echo '--continuous 在现场值守下由模型逐轮判断并执行套杯，准备阶段独立复核。'
+        echo '连接工作站，复用或启动双臂保持，回到固定初始位，再运行 L1-04 Base Harness。'
+        echo '--check-only 只检查环境、登录和已有服务，不启动服务或任务。'
+        exit 0 ;;
+    *) fail '仅支持 --continuous、--check-only 或 --help' ;;
+esac
+[[ $EUID != 0 ]] || fail '请使用工作站日常账户。'
+[[ -x "$station" && -x "$repo/biforge-v5-bench" ]] || fail '找不到本机工作站或 BiForge V5。'
+unset PYTHONHOME PYTHONPATH
+check_environment() {
+    local details
+    if ! details=$("$station" check 2>&1); then fail "$details"; fi
+    echo '工作站环境检查通过。'
+    codex login status
+}
+listeners=$(ss -H -ltn '( sport = :8765 or sport = :8766 or sport = :8768 )')
+if (( check_only )); then
+    check_environment
+    if [[ -n "$listeners" ]]; then
+        "$station" status
+        if [[ -S "$runtime/host.sock" ]]; then echo 'v3 Host 已存在。'; else echo '尚无 v3 Host。'; fi
+    else
+        echo '工作台尚未启动。'
+    fi
+    exit 0
+fi
+[[ -t 0 && -t 1 ]] || fail '请在现场交互终端启动。'
+mkdir -p -m 700 "$runtime"
+[[ -O "$runtime" && ! -L "$runtime" && $(stat -c %a "$runtime") == 700 ]] || fail '工作站会话目录异常。'
+exec 9>"$runtime/biforge-L1-04.lock"
+flock -n 9 || fail '已有准备或套杯流程正在运行。'
+if [[ -z "$listeners" ]]; then
+    "$station" can
+else
+    "$station" status
+fi
+check_environment
+echo 'L1-04 套杯 · V5 Base Harness · 无 Skill · 最多 120 轮 · 三路录像及 token 记录'
+if (( ${#trial_mode[@]} )); then
+    echo '连续模式。到达登记准备位后，模型将根据每轮新画面自主下发套杯动作，无逐条人工确认。'
+    echo '需全程值守。Ctrl+C 不能撤销已提交动作，也不能代替急停。'
+fi
+echo '现场确认空爪、清场、全程净空及急停可用后输入 START。程序将建立或复用保持，带双臂回到保存的初始位并进入实验。'
+IFS= read -r approval && [[ "$approval" == START ]] || fail '已取消启动。'
+
+start_service() {
+    local unit="biforge-r5-$1"
+    # User services keep the station watchdog independent of the trial terminal.
+    systemd-run --user --collect --service-type=exec --unit="$unit" \
+        --setenv="PATH=$PATH" "$station" "$1"
+    echo "工作站服务日志：journalctl --user -u $unit"
+}
+wait_service() {
+    local mode=$1 unit="biforge-r5-$1" i
+    for ((i=0;i<150;i++)); do
+        if [[ "$mode" == workbench ]]; then
+            if "$station" status >/dev/null 2>&1; then return; fi
+        elif [[ -S "$runtime/host.sock" && ! -L "$runtime/host.sock" ]]; then
+            return
+        fi
+        systemctl --user is-active --quiet "$unit" || fail "$unit 已退出，请检查该服务日志。"
+        sleep .2
+    done
+    fail "$unit 尚未就绪，请核对服务日志及现场状态。"
+}
+if [[ -z "$listeners" ]]; then
+    start_service workbench
+    wait_service workbench
+fi
+[[ -f "$runtime/owner" && ! -L "$runtime/owner" ]] || fail '缺少工作台会话标识。'
+owner=$(<"$runtime/owner")
+[[ $owner =~ ^dual-policy-[a-f0-9]{32}$ ]] || fail '工作台会话标识无效。'
+mkdir -p runs
+run_dir=$(mktemp -d "$repo/runs/L1-04-base-$(date +%Y%m%d-%H%M%S)-XXXXXX")
+echo "本轮记录：$run_dir"
+if [[ ! -e "$runtime/host.sock" && ! -L "$runtime/host.sock" ]]; then
+    echo '冷启动时 SDK 初始化可能先回零。请先核对实际回零路径，固定准备位不能替代这一步。'
+    "$station" connect
+    ./biforge-v5-bench --station "$(dirname "$station")" --task L1-04 --output "$run_dir/preflight"
+    # Check the registered target and route while still disabled. Exit 3
+    # explicitly means a valid preview requiring movement after host startup.
+    rc=0
+    .venv/bin/python -B -m harnesses.biforge.prepare_pair --station "$(dirname "$station")" \
+        --output "$run_dir/cold-start" --check-only || rc=$?
+    [[ "$rc" == 0 || "$rc" == 3 ]] || fail '冷启动准备路径未通过，未启动 Host。'
+    [[ $(<"$runtime/owner") == "$owner" ]] || fail '连接过程中工作台会话已改变。'
+    start_service host
+    wait_service host
+fi
+[[ -S "$runtime/host.sock" && ! -L "$runtime/host.sock" && $(<"$runtime/owner") == "$owner" ]] || fail 'v3 Host 或工作台会话异常。'
+"$station" status
+echo '正常结束后检查回位条件，现场一次确认后分段回位并开合双爪。中断或检查异常时不回位。'
+exec ./biforge-v5-bench --station "$(dirname "$station")" --task L1-04 --output "$run_dir/trial" --execute "${trial_mode[@]}"

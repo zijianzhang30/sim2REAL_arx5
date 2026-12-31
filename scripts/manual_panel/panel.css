@@ -1,0 +1,12 @@
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#16333c;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+main,header>div{width:min(980px,94%);margin:auto}header{background:#12333d;color:white;padding:20px 0}header strong{font-size:19px}header span{padding:5px 10px;border-radius:8px;background:#b0ecdd;color:#12333d}a{color:#baeee3;text-decoration:none}
+.row,.controls,.axes,.pair{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+main{padding:22px 0}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:18px}small,.notes,p{color:#4b636e}section,article{background:white;padding:20px;border:1px solid #dbe5e9;border-radius:14px;margin:14px 0}article{flex:1 1 305px;margin:0}#notice{background:#def3ed;border-color:#abd6cb}#notice.warn{background:#ffefdc;border-color:#e6ba88}#detail{margin-top:4px}
+.metric{font-size:23px;font-variant-numeric:tabular-nums;margin:12px 0 5px;color:#147563}.warn .metric{color:#a4471d}
+.joints{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:14px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.joints div{border-radius:6px;background:#f1f5f6;padding:6px 1px}
+.controls{margin:15px 0}label{flex:1 1 125px;font-size:13px}select,button{color:inherit;background:white;font:inherit;border:1px solid #b7cbd0;border-radius:8px;padding:9px;cursor:pointer}select{display:block;width:100%;font-size:15px;margin-top:4px}
+.axes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.axes button{font:600 15px monospace;background:#f4f8fa}.axes button:hover,.axes button.chosen{border-color:#087561;background:#d2efe8;color:#10594c}
+.bottom{margin-top:16px}.submit{background:#086e60;color:white;border:0;padding:11px 24px;font-weight:600}button:disabled{opacity:.48;cursor:not-allowed}
+.notes{font-size:14px}.notes p,#response:not(:empty){margin-top:8px}#response{color:#92521f}
+@media(max-width:640px){section,article{padding:13px}.axes{grid-template-columns:repeat(3,1fr)}.joints{grid-template-columns:repeat(3,1fr)}header strong{font-size:16px}.row{gap:7px}.pair{gap:10px}}
+@media(max-width:640px){.controls label:first-child{flex-basis:100%}.axes{grid-template-columns:repeat(2,1fr)}.controls label{flex-basis:100px}}

@@ -29,7 +29,7 @@ robo.image = lambda camera='overview': request('image',camera)
 """
 
 
-def program(calibrated, skill=None):
+def program(calibrated, skill=None, *, preview_sync=False, rgbd=False):
     if calibrated:
         # Retain the exact Stage I geometric tools. Strip depth, tracking and sync bindings.
         base = stage_i()
@@ -48,8 +48,29 @@ def program(calibrated, skill=None):
     _, marker, env = tail.partition("env = dict(robo=robo")
     if not all((head, commands, marker, env)):
         raise RuntimeError("Unexpected R5 Cell worker layout")
-    script = (head + RGB_FRAME + "memory = []" + commands + "\ninstall(robo)\n"
-              + RGB_API + marker + env)
+    if preview_sync and not calibrated:
+        raise ValueError("Paired preview requires common world coordinates")
+    bindings = RGB_API
+    if preview_sync:
+        bindings = bindings.replace("'sync','dual',", "")
+    frame = RGB_FRAME
+    if rgbd:
+        if not calibrated:
+            raise ValueError("RGB-D requires a world calibration")
+        # Use the frozen simulator's projection, XYZ and heightmap implementations.
+        # RGB-only wrist frames deliberately have no depth attributes.
+        native = rest.partition("\nmemory = []")[0]
+        frame += "\nclass OverviewFrame:" + native + """
+    def __init_observation__(self):
+        self.observation_id = request('state')['observation_id']
+        return self
+"""
+        bindings += """
+robo.observe = lambda camera='overview': (OverviewFrame(camera).__init_observation__()
+                                           if camera=='overview' else Frame(camera))
+"""
+    script = (head + frame + "memory = []" + commands + "\ninstall(robo)\n"
+              + bindings + marker + env)
     return skill.worker_program(script) if skill else script
 
 

@@ -1,0 +1,12 @@
+.camera-console,.demonstration,#connect,#disconnect,#hardware-info,#export,.demo-form{display:none!important}
+.preview-strip{display:flex;align-items:center;gap:15px 28px;flex-wrap:wrap;background:#173543;color:#fff;padding:16px 32px}
+.preview-strip strong,.preview-strip b{font-size:16px;display:block}
+.preview-strip span{display:block;margin-top:4px;color:#c6dbe5;font-size:12px}
+.preview-readout{flex:1;min-width:260px}
+.preview-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.preview-actions a{color:#e0f1f6;margin-left:8px}
+.preview-actions button{border-color:#5b7886;background:#254956;color:white}
+.preview-actions button:hover{background:#346477}
+#sim-gap[data-alert="true"]{color:#ffcb91}
+#sim-gap[data-alert="false"]{color:#9ce6d5}
+@media(max-width:720px){.preview-strip{padding:14px 16px}}
