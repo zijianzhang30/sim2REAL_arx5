@@ -76,3 +76,40 @@ def test_receipt_requires_matching_fresh_feedback(tmp_path):
     reply["observation"]=before
     with pytest.raises(ValueError):
         validate_receipt(before,req,reply)
+
+
+def test_fresh_disabled_connection_has_no_gripper_command(tmp_path, monkeypatch):
+    from hashlib import sha256
+    import json
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    world = SimpleNamespace(files={}, transforms={})
+    rows = []
+    for arm, channel in bench.reader.CHANNEL.items():
+        path = f"r5_{bench.reader.OVERVIEW[arm]}_image_grasp_20260927_profile.json"
+        profile = dict(feedback_closed_raw=.1, feedback_open_raw=4.1,
+                       command_closed_raw=.1, command_open_raw=4.1)
+        content = json.dumps(dict(gripper=profile)).encode()
+        (tmp_path/path).write_bytes(content)
+        world.files[path] = sha256(content).hexdigest()
+        world.transforms[arm] = np.eye(4)
+        state = dict(channel=channel, simulation=False, robot_status="ready",
+                     worker_running=True, model_ready=True, moving=False,
+                     policy_trajectory_active=False, tracking_limited=False,
+                     error_codes=[], worker_fault_reason=None, enabled=False, control_state="disabled",
+                     feedback_sample_monotonic_s=1., feedback_age_ms=0, rx_age_ms=0, rx_count=1,
+                     joints_deg=[0.]*6, lower_deg=[-90.]*6, upper_deg=[90.]*6,
+                     frames=[np.eye(4).tolist()], pose=[0.]*6, gripper_raw=.14, gripper_command_raw=None)
+        rows.append(dict(id=arm, channel=channel, state=state))
+
+    monkeypatch.setattr(bench.reader.time, "monotonic", lambda: 1.)
+    monkeypatch.setattr(bench.reader, "get", lambda endpoint: (json.dumps(dict(arms=rows)).encode(), {}))
+    snapshot = bench.passive(tmp_path, world)
+    assert all(s["command"] == pytest.approx(.01) and
+               s["command_source"] == "disabled_feedback_reference" for s in snapshot.values())
+
+    rows[0]["state"].update(control_state="holding", enabled=True)
+    with pytest.raises(ValueError, match="missing gripper command feedback"):
+        bench.reader.state(tmp_path, world, include_command=True)

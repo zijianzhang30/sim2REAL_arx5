@@ -91,9 +91,19 @@ def state(station, world, *, observing_toggle=None, include_command=False):
                            opening=float(np.clip(gap, 0, 1)), raw=raw, joints=j,
                            feedback_s=stamp, rx=s["rx_count"], mode=s["control_state"])
         if include_command:
-            command = (s["gripper_command_raw"]-g["command_closed_raw"])/(g["command_open_raw"]-g["command_closed_raw"])
+            raw_command = s["gripper_command_raw"]
+            if raw_command is None and s["control_state"] == "disabled":
+                # Freshly connected arms have no commanded opening. The
+                # read-only planner uses the measured opening as its reference.
+                command = float(np.clip(gap, 0., 1.))
+                source = "disabled_feedback_reference"
+            else:
+                if raw_command is None:
+                    raise ValueError(f"{arm}: missing gripper command feedback")
+                command = (raw_command-g["command_closed_raw"])/(g["command_open_raw"]-g["command_closed_raw"])
+                source = "command_feedback"
             readback(gap, command, [0., 1.])
-            result[arm].update(command=command, measured=gap)
+            result[arm].update(command=command, measured=gap, command_source=source)
     return result
 
 

@@ -32,6 +32,10 @@ def inspect(state, goal, geom, report):
           (*(info['gap_mm'][a] for a in ARMS),*(info['max_error_deg'][a] for a in ARMS)),flush=True)
     print('路径预演  '+'  '.join(label+('通过' if paths[a]['clear'] else '未通过')
                                 for a,label in zip(ARMS,('左先 ','右先 '))),flush=True)
+    if not any(path['clear'] for path in paths.values()):
+        reasons = sorted({warning for path in paths.values() for leg in path['legs']
+                          for warning in leg['warnings']})
+        raise Halt('两条回位路径均未通过预演  '+', '.join(reasons))
     if info['warnings']:
         raise Halt('实测起点未通过检查  '+', '.join(info['warnings']))
     return next_move(state,goal,geom,paths)

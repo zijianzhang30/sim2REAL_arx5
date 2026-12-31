@@ -250,8 +250,16 @@ def check_start(ref, station, out):
 def disabled_phase(ref, station, task, report, recorder, plan_if_blocked):
     sweep, snap, world = check_start(ref, station, task)
     report.update(clearance=sweep, status="blocked_clearance", motion="no_dispatch")
-    if sweep.get("clear") is True and sweep.get("warnings")==[]:
+    warnings = sweep.get("warnings")
+    if sweep.get("clear") is True and warnings == []:
         report["status"]="checked"
+        return
+    if (not plan_if_blocked and sweep.get("clear") is False
+            and warnings and set(warnings) <= {"left_self", "right_self"}):
+        # This stage only captures disabled arms. The preparation module
+        # independently checks the live start and every proposed route.
+        report["status"] = "checked_with_clearance_warning"
+        print("只读启动记录已保存。V5 自身净空告警 " + ", ".join(warnings), flush=True)
         return
     # This branch has no Peer, motion transport or handoff to an enabled session.
     if not plan_if_blocked or sweep.get("clear") is not False or not sweep.get("warnings"):

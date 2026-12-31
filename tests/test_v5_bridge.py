@@ -304,15 +304,19 @@ def test_partial_execute_flag_is_not_accepted(monkeypatch,tmp_path):
     run.assert_not_called()
 
 
-@pytest.mark.parametrize("clear,want_plan,call_count,status",[
-    (True,True,0,"checked"),(False,False,0,"blocked_clearance"),(False,True,1,"blocked_clearance")])
-def test_start_planning_never_releases_motion(tmp_path,clear,want_plan,call_count,status):
+@pytest.mark.parametrize("warnings,want_plan,call_count,status",[
+    ([], True, 0, "checked"),
+    (["left_self"], False, 0, "checked_with_clearance_warning"),
+    (["left_self", "arms_close"], False, 0, "blocked_clearance"),
+    (["left_self"], True, 1, "blocked_clearance"),
+])
+def test_start_planning_never_releases_motion(tmp_path,warnings,want_plan,call_count,status):
     from types import SimpleNamespace
     snap=object.__new__(trial.PassiveSnapshot)
     snap.source="disabled_workbench"
     snap.motion=False
     snap.current=SimpleNamespace(observation_id="disabled-1")
-    sweep=dict(clear=clear,warnings=[] if clear else ["left_self"])
+    sweep=dict(clear=not warnings,warnings=warnings)
     record=dict(dispatched_actions=0,motion="no_dispatch",observation_id="disabled-1",skill=False,
                 token_usage=dict(totalTokens=42),model_request_wall_s=2.,policy_wall_s=3.,
                 candidate_count=1,service_tier="priority")
