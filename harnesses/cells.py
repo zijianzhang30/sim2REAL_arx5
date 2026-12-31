@@ -33,7 +33,10 @@ class PhysicalCells:
         self.review = review
 
     def state(self):
-        obs = self.client.observe()
+        return self.public_state(self.client.observe())
+
+    @staticmethod
+    def public_state(obs):
         arms = {name: getattr(obs, name) for name in ("left", "right")}
         return {
             "observation_id": obs.observation_id,

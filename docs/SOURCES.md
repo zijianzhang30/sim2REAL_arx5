@@ -37,3 +37,7 @@ Linux 的 KDL 动态库、ARX 运动学 Python 扩展、SDK、相机驱动和站
 ## 工作站迁移差异
 
 原版 `connect_can.sh` 曾把如今左臂的设备接到 can0，与双臂映射冲突。新仓将这个历史快捷入口设为拒绝执行，实际接线按[工作站映射](../station/skills/arx-r5-tabletop-tasks/references/can-mapping.md)和现场人员核验。原先包含持有者 ID 和旧终端信息的两份长日志改为指向固定提交的链接。两处写死旧工作路径的维护脚本从本文件推算工作台目录，恢复脚本会识别不同目录中的同名 worker。
+
+## BiForge 分支
+
+[7803 冻结模板及版本说明](../simulation/README.md)包含本分支实际使用的源码。可运行 `python -m harnesses.biforge.verify` 校验三个冻结清单。[核心包和五个 Skill 的子集指纹](biforge-7803.sha256)在仓库根目录下解析。上表中 SimpleHarness 条目保留为早期接口记录。

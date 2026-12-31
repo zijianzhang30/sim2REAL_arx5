@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from control import ROOT
 from aspire_review import CAMERAS, AspireRequest, AspireReview, failure, review_socket, validate_socket_path
 from held_policy_handoff import ObservingPolicyHandoff, CompletedReviewHandoff, SingleReviewHandoff
+from aspire_review import BIFORGE_PHASES
 from camera_hold_recovery import CameraHoldHandoff
 from initial_review_handoff import InitialReviewInputHandoff
 from adopted_review_handoff import AdoptedReviewInputHandoff
@@ -154,6 +155,8 @@ def main():
                         help='Allow bounded single-arm System 2 requests over the local socket')
     parser.add_argument('--l2-01-handoff', action='store_true',
                         help='Start L2-01 on the physical right and allow an attended handoff to the left')
+    parser.add_argument('--biforge-handoff', choices=sorted(BIFORGE_PHASES),
+                        help='Allow one operator-confirmed phase change for this BiForge task')
     parser.add_argument('--paired-client', required=True)
     parser.add_argument('--url', default='http://127.0.0.1:8768')
     parser.add_argument('--adopt-arm', choices=('left', 'right'))
@@ -176,6 +179,11 @@ def main():
                                   and args.aspire_allow_motion and args.working_arm == 'right'):
         parser.error('--l2-01-handoff requires --prepare-idle, --aspire-socket, '
                      '--aspire-allow-motion and physical --working-arm right')
+    if args.biforge_handoff and not (args.prepare_idle and args.aspire_socket
+            and args.aspire_allow_motion and not args.l2_01_handoff
+            and args.working_arm == BIFORGE_PHASES[args.biforge_handoff][0]):
+        parser.error('BiForge requires idle preparation, motion-enabled socket, '
+                     'the first physical working arm and no other handoff mode')
     if args.aspire_socket:
         args.working_arm = WORKBENCH_PROFILE_ARM[args.working_arm]
         try:
@@ -292,7 +300,8 @@ def main():
     def read_commands():
         for line in sys.stdin:
             commands.put(line.strip())
-    aspire = (AspireReview(args.aspire_allow_motion, l2_01_handoff=args.l2_01_handoff)
+    aspire = (AspireReview(args.aspire_allow_motion, l2_01_handoff=args.l2_01_handoff,
+                           biforge_handoff=args.biforge_handoff)
               if args.aspire_socket else None)
     checkout = checkout_metadata() if aspire else None
     with ExitStack() as resources, ExitStack() as connections, (args.output/'events.jsonl').open('x') as stream:
@@ -441,6 +450,9 @@ def main():
             if probe_mode:
                 name = 'diagnose-empty-left-j3' if args.one_empty_left_joint_diagnostic else 'probe-empty-up-3mm'
                 print('DIAGNOSTIC HOLD: observe, renew, '+name+'. One attempt; no task recovery; all further motion locked.', flush=True)
+            elif args.biforge_handoff:
+                print(f'HOLDING {args.biforge_handoff}: confirm-biforge-handoff only after '
+                      'verifying stationary hold, support and clearance at the requested phase.', flush=True)
             elif args.l2_01_handoff:
                 print('HOLDING: after confirming the whole capped marker is clear of the support, '
                       'both arms are stationary, and the right grasp is stable, the on-site operator '
@@ -505,7 +517,8 @@ def main():
                 outcome = 'failed'
                 try:
                     l2_01_confirmation = args.l2_01_handoff and line == 'confirm-l2-01-handoff'
-                    if aspire and line != 'observe' and not l2_01_confirmation:
+                    biforge_confirmation = args.biforge_handoff and line == 'confirm-biforge-handoff'
+                    if aspire and line != 'observe' and not (l2_01_confirmation or biforge_confirmation):
                         raise ValueError('ASPIRE terminal accepts only observe; use the ASPIRE socket for reviewed actions')
                     if probe_mode:
                         require_empty_probe_command(line, args.one_empty_left_joint_diagnostic)
@@ -548,15 +561,22 @@ def main():
                             print(json.dumps({result_key: result}), flush=True)
                     elif line == 'renew':
                         log('budget_renewed', working.renew(robot) if working else renew_sequential_segment(robot, gate))
-                    elif l2_01_confirmation or line in ('select-left', 'select-right'):
+                    elif l2_01_confirmation or biforge_confirmation or line in ('select-left', 'select-right'):
                         if working is None:
                             raise ValueError('Working-arm mode required')
                         with checked_arm_selection() as states:
-                            if l2_01_confirmation:
+                            if biforge_confirmation:
+                                aspire.confirm_biforge_handoff(working, states)
+                            elif l2_01_confirmation:
                                 aspire.confirm_l2_01_handoff(working, states)
                             else:
                                 working.select(line.rsplit('-', 1)[1], states)
                         selection = {'arm': working.side, 'source': 'attended_review'}
+                        if biforge_confirmation:
+                            side = BIFORGE_PHASES[args.biforge_handoff][1]
+                            selection.update(physical_arm=side, source='attended_biforge_handoff',
+                                             task=args.biforge_handoff)
+                            print(f'BiForge: physical {side} active. Acquire a fresh observation.', flush=True)
                         if l2_01_confirmation:
                             selection.update(physical_arm='left', source='attended_l2_01_handoff',
                                              capped_marker_clear_and_right_grasp_stable_confirmed=True)

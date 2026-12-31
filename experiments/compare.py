@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from harnesses.__main__ import METHODS
+from harnesses.__main__ import METHODS, method_name
 
 # One CSV is one registered comparison. A layout is a physical reset protocol.
 PROTOCOL = ("task", "working_arm", "model", "reasoning", "skill_condition", "budget_s",
@@ -26,7 +26,7 @@ def summarize(rows):
         if set(row) != set(FIELDS) or any(not isinstance(v, str) or not v.strip() for v in row.values()):
             raise ValueError(f"Row {line} needs the complete schema")
         row = {k: v.strip() for k, v in row.items()}
-        method = row["method"]
+        method = row["method"] = method_name(row["method"])
         if method not in METHODS or row["working_arm"] not in ("left", "right"):
             raise ValueError(f"Unknown method or arm at row {line}")
         if row["observer_success"] not in ("pass", "fail", "pending") or row["intervention"] not in ("yes", "no"):

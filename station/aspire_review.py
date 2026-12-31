@@ -15,6 +15,10 @@ from workbench_arms import ARM_CHANNELS, PROFILE_WORKBENCH_ARM, WORKBENCH_PROFIL
 # The review host still loads the original per-channel profiles and image keys.
 CAMERAS = {'overview': 'top', 'left_wrist': 'right', 'right_wrist': 'left'}
 ARM_FRAMES = {side: f'{side}_base' for side in ARM_CHANNELS}
+# Physical sides, never the legacy CAN profile names. Only the local operator
+# can confirm a single phase change. No socket tool can select another arm.
+BIFORGE_PHASES = {'L1-04': ('left', 'right'), 'L2-01': ('right', 'left'),
+                  'L2-02': ('right', 'left'), 'L3-02': ('right', 'left')}
 MOTION_TOOLS = ('cap_move_to_pose', 'cap_set_gripper')
 MOTION_WIRE_PREFIX = 'v2.'
 HOST_TIMEOUT_S = 175
@@ -185,11 +189,26 @@ def public_observation(packet):
 
 class AspireReview:
     """Translate System 2 requests into one supervised command per fresh observation."""
-    def __init__(self, allow_motion, *, l2_01_handoff=False):
+    def __init__(self, allow_motion, *, l2_01_handoff=False, biforge_handoff=None):
+        if biforge_handoff is not None and (biforge_handoff not in BIFORGE_PHASES
+                                            or not allow_motion or l2_01_handoff):
+            raise ValueError('Invalid attended handoff configuration')
+        self.biforge_handoff = biforge_handoff
+        self.biforge_switched = False
         self.allow_motion = allow_motion
         self.l2_01_handoff = l2_01_handoff
         self._l2_01_handoff_completed = False
         self.current = None
+
+    def confirm_biforge_handoff(self, working, states):
+        if not self.biforge_handoff or not self.allow_motion or self.biforge_switched:
+            raise ValueError('No pending BiForge handoff')
+        first, second = BIFORGE_PHASES[self.biforge_handoff]
+        if working.side != WORKBENCH_PROFILE_ARM[first]:
+            raise ValueError('Unexpected active arm before handoff')
+        self.current = None
+        working.select(WORKBENCH_PROFILE_ARM[second], states)
+        self.biforge_switched = True
 
     def confirm_l2_01_handoff(self, working, states):
         """Accept the local operator's confirmation without issuing a target."""
@@ -222,6 +241,9 @@ class AspireReview:
                             'motion_enabled': self.allow_motion}
             if self.l2_01_handoff:
                 capabilities['l2_01_handoff'] = True
+            if self.biforge_handoff:
+                capabilities.update(biforge_handoff=self.biforge_handoff,
+                                    biforge_switched=self.biforge_switched)
             return capabilities
         if not self.allow_motion:
             raise ValueError('Motion requires explicit host motion enablement')

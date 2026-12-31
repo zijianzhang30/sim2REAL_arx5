@@ -8,7 +8,7 @@
 python -m pytest -q tests station/tests/test_aspire_system2.py
 ```
 
-使用 [7803 对应版本](SOURCES.md) 的外部包，可增加原版 HexaShell 和 SimpleHarness 两个契约测试。更大范围的宿主离线回归可以用以下命令执行。
+本分支已内置 BiForge 仿真包和对应契约测试。原版 HexaShell 契约测试另需 [7803 对应版本](SOURCES.md) 的外部包。更大范围的宿主离线回归可以用以下命令执行。
 
 ```bash
 python -m pytest -q tests station/tests/test_aspire_system2.py \

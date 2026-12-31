@@ -79,13 +79,15 @@ class ReviewClient:
 
     tool_error = ObservationError
     episode_finished = RuntimeError
+    tasks = TASK_INSTRUCTIONS
+    attended_handoffs = ()
 
     def __init__(self, socket: Path, *, task: str, arm: str, motion: bool = False, max_actions: int = 0):
-        if task not in TASK_INSTRUCTIONS or arm not in ARM_CHANNELS:
+        if task not in self.tasks or arm not in ARM_CHANNELS:
             raise ValueError("Unknown station task or physical arm.")
         if type(motion) is not bool or type(max_actions) is not int or max_actions < 0:
             raise ValueError("Expected explicit motion mode and an integer action budget.")
-        if motion and task == "L2-01":
+        if motion and task == "L2-01" and task not in self.attended_handoffs:
             raise ValueError("L2-01 requires the attended ASPIRE handoff workflow.")
         if motion and max_actions == 0:
             raise ValueError("An enabled session needs a positive action budget.")
@@ -111,6 +113,14 @@ class ReviewClient:
             raise RuntimeError(f"Host and task must select physical {arm} in {self.frame}.")
         if motion and capabilities.get("motion_enabled") is not True:
             raise RuntimeError("The existing review host has not enabled motion.")
+        if motion and task in self.attended_handoffs:
+            if (capabilities.get("biforge_handoff") != task
+                    or capabilities.get("biforge_switched") is not False
+                    or self.attended_handoffs[task][0] != arm):
+                raise RuntimeError("Start the matching attended BiForge phase on the host.")
+        elif motion and capabilities.get("biforge_handoff"):
+            raise RuntimeError("Host is reserved for a different BiForge phase.")
+        self.capabilities = capabilities
         self.motion_enabled_on_host = capabilities.get("motion_enabled") is True
 
     def _capture(self, observation: dict) -> State:
